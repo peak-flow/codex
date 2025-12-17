@@ -1,0 +1,55 @@
+<%- include('layout', { body: `
+<div class="editor-page">
+  <form action="${doc ? '/' + doc.slug + '/edit' : '/new'}" method="post" class="editor-form">
+    <div class="editor-header">
+      <input
+        type="text"
+        name="title"
+        placeholder="Document title (optional, extracted from content)"
+        value="${doc?.title || ''}"
+        class="title-input"
+      >
+      <div class="editor-actions">
+        <a href="${doc ? '/' + doc.slug : '/'}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+
+    ${typeof error !== 'undefined' && error ? `<div class="error-message">${error}</div>` : ''}
+
+    <div class="editor-container">
+      <div class="editor-pane">
+        <textarea
+          name="content"
+          id="editor"
+          placeholder="Write your markdown here..."
+          class="editor-textarea"
+        >${doc?.content || ''}</textarea>
+      </div>
+      <div class="preview-pane">
+        <div class="preview-header">Preview</div>
+        <div class="markdown-body" id="preview"></div>
+      </div>
+    </div>
+  </form>
+</div>
+` }) %>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+  // Live preview
+  const editor = document.getElementById('editor');
+  const preview = document.getElementById('preview');
+
+  function updatePreview() {
+    if (typeof marked !== 'undefined') {
+      preview.innerHTML = marked.parse(editor.value);
+      // Re-render mermaid diagrams
+      if (typeof mermaid !== 'undefined') {
+        mermaid.run({ nodes: preview.querySelectorAll('.language-mermaid, pre code.mermaid') });
+      }
+    }
+  }
+
+  editor.addEventListener('input', updatePreview);
+  updatePreview();
+</script>

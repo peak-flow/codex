@@ -1,0 +1,28 @@
+<%- include('layout', { body: `
+<div class="page-list">
+  <div class="page-header">
+    <h1>Documents</h1>
+    <a href="/new" class="btn btn-primary">Create New</a>
+  </div>
+
+  ${docs.length === 0 ? `
+  <div class="empty-state">
+    <p>No documents yet. Create your first one!</p>
+    <a href="/new" class="btn btn-primary">Create Document</a>
+  </div>
+  ` : `
+  <div class="doc-list">
+    ${docs.map(doc => `
+    <article class="doc-card">
+      <a href="/${doc.slug}" class="doc-link">
+        <h2 class="doc-title">${doc.title}</h2>
+        <div class="doc-meta">
+          <time datetime="${doc.updated_at}">Updated ${new Date(doc.updated_at).toLocaleDateString()}</time>
+        </div>
+      </a>
+    </article>
+    `).join('')}
+  </div>
+  `}
+</div>
+` }) %>

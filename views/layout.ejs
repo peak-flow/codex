@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | <%= siteName %></title>
+  <link rel="stylesheet" href="/public/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github.min.css" id="hljs-light">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" id="hljs-dark" disabled>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-container">
+      <a href="/" class="logo"><%= siteName %></a>
+      <div class="nav-actions">
+        <form action="/api/search" method="get" class="search-form">
+          <input type="search" name="q" placeholder="Search..." class="search-input">
+        </form>
+        <a href="/new" class="btn btn-primary">New Document</a>
+        <button type="button" class="theme-toggle" aria-label="Toggle dark mode">
+          <span class="theme-icon"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <%- body %>
+  </main>
+
+  <footer class="site-footer">
+    <p>Markdown Sharer - GitLab-style markdown rendering</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="/public/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<%- include('layout', { body: `
+<article class="document">
+  <header class="doc-header">
+    <h1 class="doc-title">${doc.title}</h1>
+    <div class="doc-actions">
+      <a href="/${doc.slug}/edit" class="btn btn-secondary">Edit</a>
+      <a href="/${doc.slug}/raw" class="btn btn-secondary">Raw</a>
+      <form action="/${doc.slug}/delete" method="post" class="delete-form" onsubmit="return confirm('Delete this document?')">
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+    </div>
+    <div class="doc-meta">
+      <time datetime="${doc.created_at}">Created ${new Date(doc.created_at).toLocaleDateString()}</time>
+      <span class="separator">|</span>
+      <time datetime="${doc.updated_at}">Updated ${new Date(doc.updated_at).toLocaleDateString()}</time>
+    </div>
+  </header>
+
+  <div class="markdown-body">
+    ${doc.rendered_html}
+  </div>
+</article>
+` }) %>
