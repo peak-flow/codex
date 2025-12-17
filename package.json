@@ -1,0 +1,33 @@
+{
+  "name": "markdown-sharer",
+  "version": "1.0.0",
+  "description": "Self-hosted markdown sharing with GitLab-style rendering",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "fastify": "^4.28.1",
+    "@fastify/static": "^7.0.4",
+    "@fastify/formbody": "^7.4.0",
+    "@fastify/view": "^9.1.0",
+    "ejs": "^3.1.10",
+    "better-sqlite3": "^11.5.0",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0",
+    "markdown-it-toc-done-right": "^4.2.0",
+    "markdown-it-highlightjs": "^4.2.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-emoji": "^3.0.0",
+    "markdown-it-texmath": "^1.0.0",
+    "katex": "^0.16.11",
+    "highlight.js": "^11.10.0",
+    "nanoid": "^5.0.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
